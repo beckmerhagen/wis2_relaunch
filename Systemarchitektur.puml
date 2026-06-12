@@ -1,0 +1,50 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #F8F8F8
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor #FFF5E1
+}
+
+package "Extern" {
+  [Pegelonline API] <<external>>
+  [BSH API] <<external>>
+  [Dänemark API] <<external>>
+  [Holland API] <<external>>
+}
+
+package "Backend: Django Application" {
+  component "Importer\n(import_pegelonline.py etc.)" as Importer
+  component "Models\n(models.py)" as Models
+  component "Admin\n(admin.py)" as Admin
+  component "Views / APIs" as Views
+  component "Management Commands" as Commands
+}
+
+database "PostgreSQL / SQLite" as DB
+
+package "Frontend" {
+  [Django Admin UI]
+  [Benutzeroberfläche (optional)]
+}
+
+' Beziehungen zwischen Schichten
+Pegelonline API --> Importer : JSON REST API
+BSH API --> Importer
+Dänemark API --> Importer
+Holland API --> Importer
+
+Importer --> Models : schreibt
+Importer --> DB : persistiert Daten
+
+Models --> DB : ORM
+Admin --> Models : CRUD via Admin UI
+Views --> Models : Datenzugriff
+Commands --> Models : Management Logik
+
+[Django Admin UI] --> Admin
+[Benutzeroberfläche (optional)] --> Views
+
+@enduml

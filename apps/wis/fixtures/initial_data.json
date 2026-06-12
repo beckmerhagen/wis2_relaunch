@@ -1,0 +1,99 @@
+[
+  {
+    "model": "wis.region",
+    "pk": 1,
+    "fields": {
+      "code": "DE-NORD",
+      "name": "Deutschland – Nordsee"
+    }
+  },
+  {
+    "model": "wis.region",
+    "pk": 2,
+    "fields": {
+      "code": "DK-OST",
+      "name": "Dänemark – Ostsee"
+    }
+  },
+  {
+    "model": "wis.agency",
+    "pk": 1,
+    "fields": {
+      "name": "BSH",
+      "country": "DE"
+    }
+  },
+  {
+    "model": "wis.agency",
+    "pk": 2,
+    "fields": {
+      "name": "Pegelonline",
+      "country": "DE"
+    }
+  },
+  {
+    "model": "wis.agency",
+    "pk": 3,
+    "fields": {
+      "name": "DMI",
+      "country": "DK"
+    }
+  },
+  {
+    "model": "wis.adapter",
+    "pk": 1,
+    "fields": {
+      "code": "bsh",
+      "description": "Gezeitenvorhersagen Deutschland (BSH)",
+      "provides_forecasts": true,
+      "provides_current": false
+    }
+  },
+  {
+    "model": "wis.adapter",
+    "pk": 2,
+    "fields": {
+      "code": "pegelonline",
+      "description": "WSV Pegelonline Echtzeitdaten",
+      "provides_forecasts": false,
+      "provides_current": true
+    }
+  },
+  {
+    "model": "wis.adapter",
+    "pk": 3,
+    "fields": {
+      "code": "dmi",
+      "description": "Dänemark – DMI",
+      "provides_forecasts": true,
+      "provides_current": false
+    }
+  },
+  {
+    "model": "wis.measurementparameter",
+    "pk": 1,
+    "fields": {
+      "code": "water_level",
+      "unit": "cm",
+      "description": "Wasserstand"
+    }
+  },
+  {
+    "model": "wis.measurementparameter",
+    "pk": 2,
+    "fields": {
+      "code": "temperature",
+      "unit": "°C",
+      "description": "Wassertemperatur"
+    }
+  },
+  {
+    "model": "wis.measurementparameter",
+    "pk": 3,
+    "fields": {
+      "code": "flow_velocity",
+      "unit": "m/s",
+      "description": "Fließgeschwindigkeit"
+    }
+  }
+]

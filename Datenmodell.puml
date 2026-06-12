@@ -1,0 +1,76 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+
+class Region {
+  +code: CharField
+  +name: CharField
+}
+
+class Agency {
+  +name: CharField
+  +country: CharField
+}
+
+class Adapter {
+  +code: CharField
+  +description: CharField
+  +provides_forecasts: Boolean
+  +provides_current: Boolean
+}
+
+class Water {
+  +name: CharField
+}
+
+class Gauge {
+  +name: CharField
+  +adapter_key: CharField
+  +longitude: DecimalField
+  +latitude: DecimalField
+  +water_km: DecimalField
+}
+
+class MeasurementParameter {
+  +code: CharField
+  +unit: CharField
+  +description: CharField
+}
+
+class Measurement {
+  +timestamp: DateTimeField
+  +value: FloatField
+}
+
+class Forecast {
+  +timestamp: DateTimeField
+  +value: FloatField
+  +source: CharField
+  +trend: CharField
+}
+
+class AggregatedGaugeData {
+  +date: DateField
+  +json_data: JSONField
+}
+
+class SignificantWaterLevel {
+  +type: CharField
+  +value: FloatField
+  +unit: CharField
+  +timespan_start: CharField
+  +timespan_end: CharField
+}
+
+Region "1" -- "many" Water : region
+Water "1" -- "many" Gauge : water
+Gauge "1" -- "many" Measurement : gauge
+Gauge "1" -- "many" Forecast : gauge
+Gauge "1" -- "many" AggregatedGaugeData : gauge
+Gauge "1" -- "many" SignificantWaterLevel : gauge
+Gauge "1" -- "1" Adapter : adapter
+Gauge "1" -- "1" Agency : agency
+Measurement "1" -- "1" MeasurementParameter : parameter
+Forecast "1" -- "1" MeasurementParameter : parameter
+
+@enduml
